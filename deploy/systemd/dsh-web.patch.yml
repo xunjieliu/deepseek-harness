@@ -1,0 +1,7 @@
+# Webserver overrides for dsh-web.service, applied via `dsh web --patch <this file>`.
+# A patch replaces the shipped `webserver` row's whole `config`, so BOTH keys are
+# restated. The `--host` CLI flag rejects 0.0.0.0, but this config accepts it.
+- id: webserver
+  config:
+    host: 127.0.0.1   # or 0.0.0.0 to serve on all interfaces
+    port: 3080

@@ -50,6 +50,7 @@ native/      @deepseek-ai/node-addon-landlock-run source of record (see native/R
 examples/    Runnable cordis.yml leaves over packages/examples bundles (see examples/AGENTS.md)
 .agents/     Agent workflows and Agent Notes (`notes/`)
 docs/        architecture, generated catalogs, postmortems, cookbook (see docs/AGENTS.md)
+deploy/      systemd units, env template, and install script (see deploy/systemd/README.md)
 scripts/     repo gates and generators
 website/     VitePress projection of selected bilingual docs/ sources
 ```

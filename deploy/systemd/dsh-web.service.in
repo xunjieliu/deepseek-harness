@@ -1,0 +1,32 @@
+[Unit]
+Description=DeepSeek Harness Web UI
+Documentation=https://github.com/deepseek-ai/deepseek-harness
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=@DSH_USER@
+Group=@DSH_GROUP@
+# Config/data home (profiles, sessions, credentials). Default is $HOME/.dsh.
+Environment=DSH_HOME=@DSH_HOME@
+# The dsh bin uses `#!/usr/bin/env node`; systemd's default PATH omits nvm-managed
+# node, so add the node install dir (resolved by install.sh).
+Environment=PATH=@NODE_DIR@:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+# Operator env: credentials, endpoint overrides, telemetry, toggles.
+EnvironmentFile=@ENV_FILE@
+# Invoking directory = default workspace root; point it away from `/`.
+WorkingDirectory=@WORKDIR@
+# Host/port are overridden via the --patch layer below, not the --host flag
+# (which rejects 0.0.0.0). See dsh-web.patch.yml.
+ExecStart=@DSH_BIN@ web --patch @PATCH_FILE@
+Restart=on-failure
+RestartSec=5s
+# dsh drains up to 5s on SIGTERM before exiting 0.
+TimeoutStopSec=10s
+# Optional hardening (agent fs/bash is confined to the workspace + temp roots):
+# NoNewPrivileges=true
+# PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

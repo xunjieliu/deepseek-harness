@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-08-17-systemd-deployment-units.md
+2026-08-17-systemd-deployment-units.md: 87443bba02682b5b1d0dcf51277d519ca94284be
+2026-08-17-systemd-deployment-units.zh.md: d70fd9b096500e986849d63199183c45193d7924
